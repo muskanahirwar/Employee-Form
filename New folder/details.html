@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>Employee Details</h1>
+    <div id="employeeDetails"></div>
+    <a href="index.html"><button>Back to Employee List</button></a>
+    <script src="index.js"></script>
+    <script>
+        // Get employee ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const employeeId = urlParams.get('id');
+
+        // Load employees from localStorage
+        const employees = JSON.parse(localStorage.getItem('employees')) || [];
+
+        // Find the employee
+        const employee = employees.find(emp => emp.id === employeeId);
+
+        if (employee) {
+            const detailsDiv = document.getElementById('employeeDetails');
+            detailsDiv.innerHTML = `
+                <div class="detail"><strong>Employee ID:</strong> ${employee.id}</div>
+                <div class="detail"><strong>First Name:</strong> ${employee.fname}</div>
+                <div class="detail"><strong>Last Name:</strong> ${employee.lname}</div>
+                <div class="detail"><strong>Date of Birth:</strong> ${employee.dob}</div>
+                <div class="detail"><strong>Mobile Number:</strong> ${employee.mobile}</div>
+                <div class="detail"><strong>Email ID:</strong> ${employee.email}</div>
+                <div class="detail"><strong>Department:</strong> ${employee.dept}</div>
+                <div class="detail"><strong>Address:</strong> N/A</div>
+                <div class="detail"><strong>Job Title:</strong> N/A</div>
+            `;
+        } else {
+            document.getElementById('employeeDetails').innerHTML = '<p>Employee not found.</p>';
+        }
+    </script>
+</body>
+</html>
